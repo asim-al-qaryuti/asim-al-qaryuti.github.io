@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "base_url": "https://asim-al-qaryuti.github.io",
-  "youtube_updated": "2026-11-28 20:02 UTC",
+  "youtube_updated": "2026-11-29 07:27 UTC",
   "files": {
     "content": {
       "url": "https://asim-al-qaryuti.github.io/data/json/content.json",
@@ -15,8 +15,8 @@
     },
     "youtube": {
       "url": "https://asim-al-qaryuti.github.io/data/json/youtube.json",
-      "sha256": "fd8f3155d62420877f34c2ee7f0fefd9ee90346f9460d3ff9815daf9b38008ed",
-      "bytes": 452558
+      "sha256": "1be14bef178d58194e1b1c6ebe436c38cbf5eb0814cc45c4a21e6299ca889178",
+      "bytes": 452867
     }
   }
 }

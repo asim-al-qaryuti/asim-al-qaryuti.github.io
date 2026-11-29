@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-28 20:02 UTC",
+  "updated": "2026-11-29 07:27 UTC",
   "channel_url": "https://www.youtube.com/channel/UCZCnL_Vdd3Y0QpV5PhXwb4A",
   "categories": [
     {
@@ -483,6 +483,27 @@
       "url": "https://asim-al-qaryuti.github.io/#/program/azama"
     },
     {
+      "id": "hikam-quran",
+      "kind": "program",
+      "title": "حِكَم إنزال القرآن الكريم",
+      "author": null,
+      "category": null,
+      "description": null,
+      "items": [
+        "JOP5ZAXa9eY",
+        "am2XrrrrLlw",
+        "-nFaTYapf6A",
+        "tNiZx6Am3uw",
+        "sqjH4N1ZlUw",
+        "QV3YoUxakq0",
+        "QUhiqhSOBZ8",
+        "KIceXz5zRSc",
+        "Qc6rDX1tZzo",
+        "mR3WUOIvvgY"
+      ],
+      "url": "https://asim-al-qaryuti.github.io/#/program/hikam-quran"
+    },
+    {
       "id": "anwar-sunna",
       "kind": "program",
       "title": "أنوار السنة",
@@ -765,9 +786,6 @@
     "9GC0OruhP-E",
     "BueDrwFRtKs",
     "9gE3W25uHa0",
-    "mR3WUOIvvgY",
-    "KIceXz5zRSc",
-    "sqjH4N1ZlUw",
     "LfSQN3GvCqw",
     "WFhM_p8pR0w",
     "aVlVuI1p-Vs",
@@ -911,16 +929,9 @@
     "fjulX2RJodk",
     "9PA0jPCxYzM",
     "VTlYs3y1h48",
-    "Qc6rDX1tZzo",
     "PTglFUZfFsY",
     "SVR2mF6dPvo",
-    "QUhiqhSOBZ8",
     "pkvrz-cV7as",
-    "QV3YoUxakq0",
-    "tNiZx6Am3uw",
-    "-nFaTYapf6A",
-    "am2XrrrrLlw",
-    "JOP5ZAXa9eY",
     "UKPn0HDdel8",
     "Y9uFtIBm-R4",
     "q2CNHevRoXs",
@@ -3291,7 +3302,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=mR3WUOIvvgY",
       "thumbnail": "https://i.ytimg.com/vi/mR3WUOIvvgY/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/mR3WUOIvvgY"
@@ -3304,7 +3315,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=Qc6rDX1tZzo",
       "thumbnail": "https://i.ytimg.com/vi/Qc6rDX1tZzo/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/Qc6rDX1tZzo"
@@ -3356,7 +3367,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=KIceXz5zRSc",
       "thumbnail": "https://i.ytimg.com/vi/KIceXz5zRSc/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/KIceXz5zRSc"
@@ -3369,7 +3380,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "sunnah",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=QUhiqhSOBZ8",
       "thumbnail": "https://i.ytimg.com/vi/QUhiqhSOBZ8/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/QUhiqhSOBZ8"
@@ -3395,7 +3406,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=QV3YoUxakq0",
       "thumbnail": "https://i.ytimg.com/vi/QV3YoUxakq0/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/QV3YoUxakq0"
@@ -3408,7 +3419,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=sqjH4N1ZlUw",
       "thumbnail": "https://i.ytimg.com/vi/sqjH4N1ZlUw/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/sqjH4N1ZlUw"
@@ -3421,7 +3432,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=-nFaTYapf6A",
       "thumbnail": "https://i.ytimg.com/vi/-nFaTYapf6A/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/-nFaTYapf6A"
@@ -3434,7 +3445,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=tNiZx6Am3uw",
       "thumbnail": "https://i.ytimg.com/vi/tNiZx6Am3uw/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/tNiZx6Am3uw"
@@ -3447,7 +3458,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=am2XrrrrLlw",
       "thumbnail": "https://i.ytimg.com/vi/am2XrrrrLlw/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/am2XrrrrLlw"
@@ -3460,7 +3471,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=JOP5ZAXa9eY",
       "thumbnail": "https://i.ytimg.com/vi/JOP5ZAXa9eY/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/JOP5ZAXa9eY"
