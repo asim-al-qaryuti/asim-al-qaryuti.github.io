@@ -226,13 +226,19 @@ function viewHome() {
   }).join("");
   const books = [...BOOKS].sort((x, y) => !!y.file - !!x.file).slice(0, 16);
   const stats = [[ALL.length, "تسجيلًا"], [hours(ALL), "ساعة"], [PROGRAMS.length, "سلسلة وبرنامجًا"], [LECTURES.length + KHUTAB.length, "محاضرة وخطبة"]];
+  const tops = TOPICS.map(t => [t, ALL.filter(x => x.topic === t.id).length]).filter(([, n]) => n).sort((x, y) => y[1] - x[1]).slice(0, 7);
+  const ms = (S.cv || []).filter(e => /[0-9٠-٩]/.test(e.year || "")).slice(0, 4);
   V(`
   <section class="hm-hero on-night">
     <div class="hero-c wrap">
-      ${p.pre ? `<p class="h-pre">${esc(p.pre)}</p>` : ""}
-      <h1 class="h-name">${esc(p.name || "")}</h1>
-      ${p.cred ? `<p class="h-cred">${esc(p.cred)}</p>` : ""}
-      <a class="glass" href="#/about"><span class="dl" aria-hidden="true"></span>نبذة عن الشيخ</a>
+      <div class="h-txt">
+        ${p.pre ? `<p class="h-pre">${esc(p.pre)}</p>` : ""}
+        <h1 class="h-name">${esc(p.name || "")}</h1>
+        ${p.cred ? `<p class="h-cred">${esc(p.cred)}</p>` : ""}
+        ${p.role ? `<p class="h-role">${ico("cap")}${esc(p.role)}</p>` : ""}
+        <div class="h-act"><a class="btn-acc" href="#/about">${ico("user")}نبذة عن الشيخ</a><a class="glass" href="#/programs"><span class="dl" aria-hidden="true"></span>تصفّح البرامج</a></div>
+      </div>
+      ${p.photo ? `<figure class="h-pic"><span class="arch"><img src="${esc(p.photo)}" alt="${esc((p.pre ? p.pre + " " : "") + (p.name || ""))}" fetchpriority="high"></span></figure>` : ""}
     </div>
     ${marq ? `<div class="h-band"><div class="marq"><div class="marq-in">${marq}</div><div class="marq-in" aria-hidden="true" inert>${marq}</div></div></div>` : ""}
   </section>
@@ -242,8 +248,8 @@ function viewHome() {
     <div class="wrap ab-c rv">
       <h2 class="h-xl">عن الشيخ:</h2>
       ${intro ? `<p class="ab-t">${esc(intro)}</p>` : ""}
-      ${p.role ? `<p class="ab-r">${esc(p.role)}</p>` : ""}
-      <div class="ab-act"><a class="glass" href="#/about"><span class="dl" aria-hidden="true"></span>السيرة الذاتية</a>${BOOKS.length ? `<a class="glass" href="#/books">${ico("library")}مؤلفاته وتحقيقاته</a>` : ""}</div>
+      ${ms.length ? `<ol class="ab-ms">${ms.map(e => `<li><b>${esc(e.year)}</b><span>${esc(e.title)}</span>${e.place ? `<small>${esc(e.place)}</small>` : ""}</li>`).join("")}</ol>` : ""}
+      <div class="ab-act"><a class="glass" href="#/about"><span class="dl" aria-hidden="true"></span>السيرة الذاتية كاملة</a>${BOOKS.length ? `<a class="glass" href="#/books">${ico("library")}مؤلفاته وتحقيقاته</a>` : ""}</div>
     </div>
   </section>
 
@@ -264,6 +270,7 @@ function viewHome() {
       <h2 class="h-xl">النتاج المرئي</h2>
       <p class="lead">${esc(p.lede || "")} تُضاف المقاطع الجديدة من قناة الشيخ تلقائيًا.</p>
       <form class="gsearch" id="home-search" role="search"><label><span class="sr">ابحث في المكتبة</span>${ico("search")}<input id="home-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث في نتاج الشيخ…"></label><button type="submit">ابحث</button></form>
+      ${tops.length ? `<nav class="h-tops" aria-label="المواضيع"><span>تصفّح حسب الموضوع:</span>${tops.map(([t, n]) => `<a class="chip" href="#/topic/${esc(t.id)}">${esc(t.title)} <small>${arN(n)}</small></a>`).join("")}<a class="chip" href="#/topics">${ico("grid")}كل المواضيع</a></nav>` : ""}
       <ul class="bigstats">${stats.map(([n, l]) => `<li><b>${arN(n)}</b><span>${l}</span></li>`).join("")}</ul>
       <a class="glass" href="#/archive"><span class="dl" aria-hidden="true"></span>كل النتاج المرئي</a>
     </div>
@@ -336,7 +343,7 @@ function bootCV() {
     if (!ents.some(e => e.isIntersecting)) return;
     io.disconnect();
     try {
-      const mod = await import("./cv3d.js?v=15");
+      const mod = await import("./cv3d.js?v=16");
       if (destroyed) return;
       handle = await mod.mountCV(root, cv, { reduced });
       if (destroyed) handle?.destroy(); else if (!handle) cvFallback(root, cv);
@@ -373,10 +380,15 @@ function viewBooks() {
 function viewRead(id) {
   const b = BOOKS.find(x => x.id === id);
   if (!b || !b.file) return viewNotFound();
+  /* الجوال لا يعرض ملفات PDF داخل الصفحة، فنعرض الغلاف وزر فتح الكتاب */
+  const inline = !matchMedia("(pointer:coarse)").matches;
   V(`${pageHead(b.title, `<span class="tag">${esc(b.type)}</span>${b.note ? " " + esc(b.note) : ""}`, [["#/books", "الكتب"]])}
   <div class="wrap page">
-    <div class="read-bar"><a class="btn-acc" href="${esc(b.file)}" download>${ico("file")}<span>تنزيل الكتاب</span></a><a class="btn" href="#/books">${ico("library")}<span>كل الكتب</span></a></div>
-    <div class="reader"><iframe src="${esc(b.file)}#view=FitH" title="${esc(b.title)}"></iframe></div>
+    ${inline ? `<div class="read-bar"><a class="btn-acc" href="${esc(b.file)}" download>${ico("file")}<span>تنزيل الكتاب</span></a><a class="btn" href="${esc(b.file)}" target="_blank" rel="noopener">${ico("link")}<span>فتح في نافذة مستقلة</span></a><a class="btn ghost" href="#/books">${ico("library")}<span>كل الكتب</span></a></div>
+    <div class="reader"><iframe src="${esc(b.file)}#view=FitH" title="${esc(b.title)}"></iframe></div>`
+    : `<div class="read-m">${wcover(b)}<div class="read-m-b"><p>يُفتح الكتاب في عارض الملفات على جهازك، ويمكنك حفظه للقراءة لاحقًا.</p>
+      <a class="btn-acc" href="${esc(b.file)}" target="_blank" rel="noopener">${ico("book")}<span>افتح الكتاب</span></a>
+      <a class="btn" href="${esc(b.file)}" download>${ico("file")}<span>تنزيل الكتاب</span></a></div></div>`}
   </div>`);
 }
 
@@ -570,10 +582,22 @@ function viewMore() {
 }
 function viewAbout() {
   const a = S.about || {}, p = S.person || {}, cv = S.cv || [];
-  V(`${pageHead("السيرة", esc((p.pre ? p.pre + " " : "") + (p.name || "")))}
-  <div class="wrap page"><div class="prose" style="max-width:780px">${(a.paragraphs || []).map(t => `<p>${esc(t)}</p>`).join("")}</div></div>
+  const facts = [[BOOKS.length, "مؤلفًا وتحقيقًا", "#/books"], [PROGRAMS.length, "برنامجًا وشرحًا", "#/programs"], [LECTURES.length + KHUTAB.length, "محاضرة وخطبة", "#/lectures"], [POSTS.length, "مقالًا", "#/blog"]].filter(f => f[0]);
+  V(`<header class="ab-hero on-night"><div class="wrap ab-in">
+      <div class="ab-txt">
+        ${crumbNav([])}
+        <p class="eyebrow">السيرة الذاتية</p>
+        ${p.pre ? `<p class="h-pre">${esc(p.pre)}</p>` : ""}
+        <h1 class="ab-name">${esc(p.name || "")}</h1>
+        ${p.cred ? `<p class="h-cred">${esc(p.cred)}</p>` : ""}
+        ${p.role ? `<p class="h-role">${ico("cap")}${esc(p.role)}</p>` : ""}
+        ${facts.length ? `<ul class="ab-facts">${facts.map(([n, l, h]) => `<li><a href="${h}"><b>${arN(n)}</b><span>${l}</span></a></li>`).join("")}</ul>` : ""}
+      </div>
+      ${p.photo ? `<figure class="h-pic small"><span class="arch"><img src="${esc(p.photo)}" alt="${esc((p.pre ? p.pre + " " : "") + (p.name || ""))}"></span></figure>` : ""}
+    </div></header>
+  <div class="wrap page"><div class="prose ab-prose">${(a.paragraphs || []).map(t => `<p>${esc(t)}</p>`).join("")}</div></div>
   ${cv.length ? cvSection(cv) : ""}
-  ${BOOKS.length ? `<div class="wrap page"><a class="btn" href="#/books">${ico("book")}<span>مؤلفاته وتحقيقاته (${arN(BOOKS.length)})</span></a></div>` : ""}`);
+  ${BOOKS.length ? `<div class="wrap page ab-end"><a class="btn-acc" href="#/books">${ico("library")}<span>مؤلفاته وتحقيقاته (${arN(BOOKS.length)})</span></a><a class="btn" href="#/programs">${ico("playc")}<span>برامجه وشروحه</span></a></div>` : ""}`);
   if (cv.length) bootCV();
 }
 function viewSearch(q) {
@@ -607,7 +631,6 @@ const NAV = [
   ["#/programs", "البرامج", "programs"],
   ["#/lectures", "المحاضرات", "lectures"],
   ["#/khutab", "الخطب", "khutab"],
-  ["#/clips", "المقاطع", "clips"],
   ...(COURSES.length ? [["#/courses", "الدورات", "courses"]] : []),
   ...(POSTS.length ? [["#/blog", "المقالات", "blog"]] : []),
   ["#/more", "المزيد", "more"]
@@ -616,23 +639,12 @@ const NAV_OF = { read: "books", topics: "more", topic: "more", book: "books", co
 /* شريط التنقل السفلي في الجوال */
 const TABS = [["#/", "الرئيسية", "home", "home"], ["#/programs", "البرامج", "programs", "playc"], ...(BOOKS.length ? [["#/books", "الكتب", "books", "library"]] : []), ["#/search", "البحث", "search", "search"], ["#/more", "المزيد", "more", "grid"]];
 const socialIco = a => /twitter\.com|x\.com/.test(a.href) ? "xlogo" : /facebook\.com/.test(a.href) ? "fb" : a.icon || "link";
-function setThemeIcon() {
-  const b = $("#theme-btn"), dark = document.documentElement.dataset.theme === "dark";
-  b.innerHTML = ico(dark ? "sun" : "moon");
-  b.setAttribute("aria-label", dark ? "الوضع الفاتح" : "الوضع الداكن"); b.title = b.getAttribute("aria-label");
-}
 function chrome() {
   const BRAND = `<span class="bm"><b>عاصم</b><b>القريوتي</b></span>`;
   $("#brand").innerHTML = BRAND; $("#brand").setAttribute("aria-label", S.brand || "");
   $("#tnav").innerHTML = NAV.map(([h, t, k]) => `<a href="${h}" data-k="${k}">${t}</a>`).join("");
   $("#tabbar").innerHTML = TABS.map(([h, t, k, i]) => `<a href="${h}" data-k="${k}">${ico(i)}<span>${t}</span></a>`).join("");
   $$("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
-  setThemeIcon();
-  $("#theme-btn").addEventListener("click", () => {
-    const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("qaryuti:theme", r.dataset.theme); } catch {}
-    setThemeIcon(); document.dispatchEvent(new Event("themechange"));
-  });
   const cols = [
     ["المكتبة", [["#/programs", "البرامج والشروح"], ["#/lectures", "المحاضرات"], ["#/khutab", "الخطب"], ["#/clips", "المقاطع"], ["#/archive", "الأرشيف"]]],
     ["المؤلفات والمقالات", [...(BOOKS.length ? [["#/books", "الكتب"]] : []), ...(POSTS.length ? [["#/blog", "المقالات"]] : []), ["#/topics", "المواضيع"], ["#/search", "البحث في المكتبة"]]],

@@ -56,7 +56,7 @@ void main(){ float d = mod(vA - uActive + 3.14159265, 6.2831853) - 3.14159265; /
 /* ---------- theme colours (from CSS variables) ---------- */
 function themeColors() {
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
-  return { light: document.documentElement.dataset.theme !== "dark", acc: v("--acc") || "#2E5E4E", bg: v("--paper") || "#F2ECE1", card: v("--sunk") || "#E8E0D2", ink: v("--ink") || "#2B2520", mute: v("--mute") || "#7A6F64" };
+  return { light: false, acc: v("--acc") || "#2E5E4E", bg: v("--paper") || "#F2ECE1", card: v("--sunk") || "#E8E0D2", ink: v("--ink") || "#2B2520", mute: v("--mute") || "#7A6F64" };
 }
 
 /* ---------- canvas helpers ---------- */
