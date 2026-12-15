@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-11-29 07:27 UTC",
+  "updated": "2026-12-15 18:06 UTC",
   "channel_url": "https://www.youtube.com/channel/UCZCnL_Vdd3Y0QpV5PhXwb4A",
   "categories": [
     {
@@ -536,22 +536,6 @@
       "url": "https://asim-al-qaryuti.github.io/#/program/anwar-quran"
     },
     {
-      "id": "masabih",
-      "kind": "program",
-      "title": "مصابيح الأمل",
-      "author": null,
-      "category": null,
-      "description": null,
-      "items": [
-        "JcHdc2sRql8",
-        "tdkM6EzOOzo",
-        "VAEDa_p-eJ8",
-        "fNXVAbCknT8",
-        "wl3Ke6Xe3DY"
-      ],
-      "url": "https://asim-al-qaryuti.github.io/#/program/masabih"
-    },
-    {
       "id": "intiqaat",
       "kind": "program",
       "title": "انتقاءات",
@@ -716,6 +700,7 @@
     "D_cptqSvg8Y"
   ],
   "lectures": [
+    "BHDfBqlgSQw",
     "fU_ggQlh-lc",
     "KQMsVOyFzDM",
     "A28wehfUVos",
@@ -758,6 +743,7 @@
     "lKHJleLV8vQ",
     "KSpAdZ21RMw",
     "g7vhUJBHYhg",
+    "rLnLRPfglSU",
     "sZScfET0BCg",
     "05ovrCzqT6o",
     "L1v9r3N9sSA",
@@ -1028,11 +1014,16 @@
     "Rqy-HdsZw1I",
     "Ztu9lRNCrwc",
     "VyvRLofHezY",
+    "wl3Ke6Xe3DY",
     "WiMZbbMaf28",
+    "fNXVAbCknT8",
     "Eby9WKBkGFw",
     "VNxHKb66xyE",
     "tlGOYunV7fs",
     "7KvSemeXQhc",
+    "VAEDa_p-eJ8",
+    "tdkM6EzOOzo",
+    "JcHdc2sRql8",
     "FPgcSnG4MM0",
     "ZpYn-1MJnz4",
     "qUEE8S6HfAc",
@@ -1110,6 +1101,19 @@
     "50A2bnMLVPg"
   ],
   "videos": [
+    {
+      "id": "BHDfBqlgSQw",
+      "title": "الإلماع للقاضي عياض —",
+      "date": "2026-12-14",
+      "duration": 2181,
+      "short": false,
+      "description": "كتاب «الإلماع إلى معرفة أصول الرواية وتقييد السماع» للقاضي عياض (ت ٥٤٤هـ)، يقرؤه فضيلة الشيخ أ.د. عاصم بن عبد الله القريوتي حفظه الله في مسجد بريكستون بلندن.\nالمجلس الثاني: الاثنين ١٤ ديسمبر ٢٠٢٦م، من الساعة ٦:٣٠ مساءً بتوقيت بريطانيا.\nal-Ilmāʿ by al-Qāḍī ʿIyāḍ (d. 544 AH), read by Shaykh Prof. Dr ʿĀṣim al-Qaryūṭī at Brixton Masjid, London.\nSession 2: Monday 14 December 2026, from 6:30 pm UK time.\nالكلية الإسلامية العالمية · International Islamic College · Dawrah",
+      "channel": "IIC - International Islamic College",
+      "topic": "other",
+      "youtube_url": "https://www.youtube.com/watch?v=BHDfBqlgSQw",
+      "thumbnail": "https://i.ytimg.com/vi/BHDfBqlgSQw/hqdefault.jpg",
+      "url": "https://asim-al-qaryuti.github.io/#/lesson/BHDfBqlgSQw"
+    },
     {
       "id": "fU_ggQlh-lc",
       "title": "Show Obedience to your beloved Parents - Shaykh Asim al Qaryooti",
@@ -2305,6 +2309,19 @@
       "youtube_url": "https://www.youtube.com/watch?v=g7vhUJBHYhg",
       "thumbnail": "https://i.ytimg.com/vi/g7vhUJBHYhg/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/g7vhUJBHYhg"
+    },
+    {
+      "id": "rLnLRPfglSU",
+      "title": "NEW BOOK: I’tiqad A’immah Al-Hadith | Abu Bakr Ahmad Al-Isma'ili | Shaikh Dr. Asim Al-Qaryooti AMAU",
+      "date": "2025-05-21",
+      "duration": 34849,
+      "short": false,
+      "description": "You try to follow the Qur’an and Sunnah—then you're told you're rigid. You quote the Salaf—then you're labelled a Wahhabi. And why do others accuse you of being extreme—for simply following what the Salaf believed?\nThis lecture tackles these tensions head-on—through the words of early and authentic voices of Ahl al-Hadith.\nStudy the book I’tiqad A’immah al-Hadith by Imam Abu Bakr al-Ismaʿili (d. 371H).\nWith Shaikh Dr. Asim Al-Qaryooti, we explore how the true Imams of the Sunnah understood and lived their creed. The book dismantles many modern doubts and deviations by clearly stating what the Salaf believed regarding:\nAllah’s Names and Attributes\nThe authority of authentic Hadith in Aqeedah—…",
+      "channel": "AMAU",
+      "topic": "langs",
+      "youtube_url": "https://www.youtube.com/watch?v=rLnLRPfglSU",
+      "thumbnail": "https://i.ytimg.com/vi/rLnLRPfglSU/hqdefault.jpg",
+      "url": "https://asim-al-qaryuti.github.io/#/lesson/rLnLRPfglSU"
     },
     {
       "id": "sZScfET0BCg",
@@ -6578,7 +6595,7 @@
       "short": false,
       "description": "المصبـــاح السادس عشر من برنامج #مصابيح_الأمل بعنوان: الخير في لزومك البيت وقت الوباء | عاصم بن عبدالله القريوتي",
       "channel": null,
-      "topic": null,
+      "topic": "modern",
       "youtube_url": "https://www.youtube.com/watch?v=fNXVAbCknT8",
       "thumbnail": "https://i.ytimg.com/vi/fNXVAbCknT8/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/fNXVAbCknT8"
@@ -6604,7 +6621,7 @@
       "short": false,
       "description": "المصبـــاح 26 من برنامج #مصابيح_الأمل\n(لاتتمنوا لقاء العدو)\nعاصم بن عبدالله القريوتي",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=wl3Ke6Xe3DY",
       "thumbnail": "https://i.ytimg.com/vi/wl3Ke6Xe3DY/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/wl3Ke6Xe3DY"
@@ -6669,7 +6686,7 @@
       "short": false,
       "description": "\"مصابيح الأمل\" قناة تُعنى بالتفاؤل والأمل والنظرة الإيجابية في واقعنا المعاصر.\n(التجارة الرابحة)\nعاصم بن عبدالله القريوتي\nكونوا بالقرب:",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=VAEDa_p-eJ8",
       "thumbnail": "https://i.ytimg.com/vi/VAEDa_p-eJ8/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/VAEDa_p-eJ8"
@@ -6682,7 +6699,7 @@
       "short": false,
       "description": "\"مصابيح الأمل\" قناة تُعنى بالتفاؤل والأمل والنظرة الإيجابية في واقعنا المعاصر.\n(مقدمة)\nعاصم بن عبدالله القريوتي\nكونوا بالقرب:",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=JcHdc2sRql8",
       "thumbnail": "https://i.ytimg.com/vi/JcHdc2sRql8/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/JcHdc2sRql8"
@@ -6695,7 +6712,7 @@
       "short": false,
       "description": "\"مصابيح الأمل\" قناة تُعنى بالتفاؤل والأمل والنظرة الإيجابية في واقعنا المعاصر.\n(بشارة تبعث الأمل للمسلمين من طبيب مختص)\nعاصم بن عبدالله القريوتي\nمعقبًا على كلام الدكتور: أديب الزعبي في قناة المملكة\nكونوا بالقرب:",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=tdkM6EzOOzo",
       "thumbnail": "https://i.ytimg.com/vi/tdkM6EzOOzo/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/tdkM6EzOOzo"
