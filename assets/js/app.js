@@ -38,7 +38,13 @@ const P = {
   archive: '<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/>',
   grid: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
   list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
-  timeline: '<path d="M12 3v18"/><circle cx="12" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M14.5 7H20M4 17h5.5"/>'
+  timeline: '<path d="M12 3v18"/><circle cx="12" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M14.5 7H20M4 17h5.5"/>',
+  next: '<path d="M9 6l6 6-6 6"/>',
+  home: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1v-9.5Z"/>',
+  playc: '<circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5L10 8.5Z"/>',
+  library: '<path d="M5 4v16M9.5 4v16"/><path d="m13.5 5.2 3.9-1 3.6 15.6-3.9 1L13.5 5.2Z"/>',
+  xlogo: '<path d="M4 4l16 16M20 4 4 20"/>',
+  fb: '<path d="M14.5 8H17V4.2h-2.8A4.2 4.2 0 0 0 10 8.4V11H7v3.8h3V21h4v-6.2h3l.6-3.8H14V8.9c0-.5.4-.9.9-.9Z"/>'
 };
 const ico = (n, cls = "i") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[n] || ""}</svg>`;
 
@@ -114,11 +120,12 @@ const norm = s => (s || "").replace(/[ً-ْـ]/g, "").replace(/[أإآ]/g, "ا")
 /* بحث مرن: كل كلمة تُطابَق بلا «ال» وحروف العطف والجر الملتصقة، وتكفي مطابقة جذع الكلمة */
 const qWords = q => norm(q).split(/\s+/).map(w => w.replace(/^(و|ف|ب|ل|ك)?(ال|لل)/, "")).filter(w => w.length > 1);
 const matches = (text, ws) => { const t = norm(text); return ws.every(w => t.includes(w)); };
-function row(it, { chip = true, q = "", plain = false } = {}) {
+function row(it, { chip = true, q = "", plain = false, thumb = false } = {}) {
   const sr = it.parent && SERIES[it.parent], heard = !!store.heard[it.id];
   const label = hl(it.title, q);
   return `<li class="row${heard ? " heard" : ""}" data-id="${esc(it.id)}">
     <button class="mk" type="button" data-heard="${esc(it.id)}" aria-pressed="${heard}" aria-label="علِّم «${esc(titleOf(it))}» كمسموع" title="علِّم كمسموع">${ico("check")}</button>
+    ${thumb && it.media?.type === "youtube" ? `<span class="r-th"><img src="https://i.ytimg.com/vi/${encodeURIComponent(it.media.id)}/mqdefault.jpg" alt="" loading="lazy">${it.dur ? `<span class="vc-d" dir="ltr">${arD(it.dur)}</span>` : ""}</span>` : ""}
     <div class="rb">
       <a class="rt" href="#/lesson/${esc(it.id)}">${label}</a>
       <div class="rm">${!it.parent ? `<span class="rk">${KIND[it.kind]}</span>` : ""}${it._d ? `<span>${hijri(it._d)}</span><span>${fG.format(it._d)}</span>` : ""}${it.dur ? `<span class="rdur" dir="ltr">${arD(it.dur)}</span>` : ""}${isNew(it) ? `<span class="new">جديد</span>` : ""}</div>
@@ -136,9 +143,29 @@ function cover(s) {
 const yearSpan = s => s._first ? (s._first.getFullYear() === s._last.getFullYear() ? arN(s._first.getFullYear()).replace(/٬/g, "") : `${arD(s._first.getFullYear())}–${arD(s._last.getFullYear())}`) : "";
 const nEps = n => `${arN(n)} ${n === 1 ? "حلقة" : n === 2 ? "حلقتان" : n <= 10 ? "حلقات" : "حلقة"}`;
 const nUnits = s => s.type === "program" && !s.sharh ? nEps(s.lessons.length) : nSessions(s.lessons.length);
-const pcard = p => `<a class="pcard" href="#/program/${esc(p.id)}">${cover(p)}<span class="pt">${esc(p.title)}</span><span class="pm">${nEps(p.lessons.length)}${p._first ? " · " + yearSpan(p) : ""}</span></a>`;
 const nSessions = n => `${arN(n)} ${n === 1 ? "مجلس" : n === 2 ? "مجلسان" : n <= 10 ? "مجالس" : "مجلسًا"}`;
-const bcard = b => `<a class="bcard" href="#/program/${esc(b.id)}">${cover(b)}<span class="bt">${esc(b.title)}</span><span class="bm">${nSessions(b.lessons.length)}${b._first ? " · " + yearSpan(b) : ""}</span></a>`;
+const unitWord = (s, n = s.lessons.length) => s.type === "program" && !s.sharh ? (n === 1 ? "حلقة" : n === 2 ? "حلقتان" : n <= 10 ? "حلقات" : "حلقة") : (n === 1 ? "مجلس" : n === 2 ? "مجلسان" : n <= 10 ? "مجالس" : "مجلسًا");
+/* صورة السلسلة: أول درس مرئي فيها */
+const sThumb = (s, q = "hqdefault") => { const l = s.lessons.find(x => x.media?.type === "youtube"); return l ? `https://i.ytimg.com/vi/${encodeURIComponent(l.media.id)}/${q}.jpg` : ""; };
+const pcard = s => {
+  const th = sThumb(s), h = hours(s.lessons);
+  return `<a class="pc" href="#/program/${esc(s.id)}"><span class="pc-th">${th ? `<img src="${th}" alt="" loading="lazy">` : `<span class="pc-ph">${esc(s.title)}</span>`}<span class="pc-tag">${s.sharh ? "شرح كتاب" : "برنامج"}</span></span>
+    <span class="pc-b"><b class="pc-t">${esc(s.title)}</b>${s.author ? `<span class="pc-a">${ico("pen")}${esc(s.author)}</span>` : ""}
+    <span class="pc-s"><span>${ico("layers")}${nUnits(s)}</span>${h ? `<span>${ico("clock")}${arN(h)} ساعة</span>` : ""}${s._first ? `<span>${ico("cal")}${yearSpan(s)}</span>` : ""}</span></span></a>`;
+};
+const bcard = pcard;
+/* مقطع مرئي: صورة ومدة وعنوان */
+const vcard = it => `<a class="vc" href="#/lesson/${esc(it.id)}"><span class="vc-th"><img src="https://i.ytimg.com/vi/${encodeURIComponent(it.media.id)}/mqdefault.jpg" alt="" loading="lazy"><span class="vc-p">${ico("play")}</span>${it.dur ? `<span class="vc-d" dir="ltr">${arD(it.dur)}</span>` : ""}</span>
+  <span class="vc-t">${esc(it.title)}</span><span class="vc-m">${it.parent && SERIES[it.parent] ? esc(SERIES[it.parent].title) : KIND[it.kind]}${it._d ? " · " + fG.format(it._d) : ""}</span></a>`;
+/* أغلفة مؤلفات الشيخ: لون ثابت لكل كتاب (من معرّفه) */
+const WPAL = [["#0E3550", "#1F6489"], ["#0F3A3F", "#276B6E"], ["#3A231C", "#7A4634"], ["#2C3120", "#5D6537"], ["#28203D", "#574A80"], ["#3B1E27", "#7C3A4B"], ["#16293F", "#35577F"], ["#3A2F14", "#7A6328"]];
+const WBY = { "تحقيق": "تحقيق: عاصم القريوتي", "تقديم ومراجعة": "تقديم: عاصم القريوتي" };
+const wcover = b => { const [a, c] = WPAL[[...String(b.id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % WPAL.length]; return `<span class="bcov" style="--c1:${a};--c2:${c}" aria-hidden="true"><span class="bl">${esc(b.type)}</span><span class="bt">${esc(b.title)}</span><span class="ba">${WBY[b.type] || "عاصم القريوتي"}</span></span>`; };
+const wcard = b => {
+  const inner = `${wcover(b)}<span class="wk-t">${esc(b.title)}</span><span class="wk-m"><span class="wk-type">${esc(b.type)}</span>${b.note ? `<span>${esc(b.note)}</span>` : ""}</span>${b.file ? `<span class="wk-r">${ico("file")}اقرأه</span>` : ""}`;
+  return b.file ? `<a class="wk" href="#/read/${esc(b.id)}">${inner}</a>` : `<div class="wk">${inner}</div>`;
+};
+const pad2 = n => arD(String(n).padStart(2, "0"));
 const ccard = c => `<a class="ccard" href="#/course/${esc(c.id)}">${cover(c)}<span class="cbody"><span class="c-pre">${esc(c.book || "دورة علمية")}</span><span class="c-t">${esc(c.title)}</span>
   ${c.place ? `<span class="c-m">${ico("pin")}${esc(c.place)}</span>` : ""}${c._first ? `<span class="c-m">${ico("cal")}${fG.format(c._first)}${+c._last !== +c._first ? " – " + fG.format(c._last) : ""}</span>` : ""}<span class="c-m">${nSessions(c.lessons.length)}</span></span></a>`;
 
@@ -159,17 +186,37 @@ function yearGroups(items, opts = {}, desc = true) {
 let cleanups = [];
 const onCleanup = f => cleanups.push(f);
 const V = h => { $("#view").innerHTML = h; };
+const crumbNav = crumbs => `<nav class="crumb" aria-label="مسار"><a href="#/">الرئيسية</a>${crumbs.map(([h, t]) => `<span class="sep" aria-hidden="true">›</span><a href="${h}">${esc(t)}</a>`).join("")}</nav>`;
 function pageHead(title, desc, crumbs = [], extra = "") {
-  return `<header class="page-h"><div class="wrap">
-    <nav class="crumb" aria-label="مسار"><a href="#/">الرئيسية</a>${crumbs.map(([h, t]) => `<span>/</span><a href="${h}">${esc(t)}</a>`).join("")}</nav>
+  return `<header class="page-h${String(title).length > 34 ? " long" : ""}"><div class="wrap">
+    ${crumbNav(crumbs)}
     <h1>${esc(title)}</h1>${desc ? `<p>${desc}</p>` : ""}${extra}</div></header>`;
 }
+/* شريط بطاقات أفقي بأزرار وعدّاد «٠١ / ١٤» */
+function carousels(root = document) {
+  $$("[data-car]", root).forEach(c => {
+    const tr = $(".car-track", c), n = $(".car-n", c);
+    const step = () => { const it = tr.firstElementChild; return it ? it.getBoundingClientRect().width + (parseFloat(getComputedStyle(tr).columnGap) || 0) : 1; };
+    const upd = () => { const tot = tr.children.length; if (n) n.textContent = `${pad2(Math.min(tot, Math.round(Math.abs(tr.scrollLeft) / step()) + 1))} / ${pad2(tot)}`; };
+    $(".car-prev", c)?.addEventListener("click", () => tr.scrollBy({ left: step(), behavior: reduced ? "auto" : "smooth" }));
+    $(".car-next", c)?.addEventListener("click", () => tr.scrollBy({ left: -step(), behavior: reduced ? "auto" : "smooth" }));
+    tr.addEventListener("scroll", upd, { passive: true });
+    c._upd = upd; upd();
+  });
+}
+const carCtl = () => `<div class="car-ctl"><button class="ib car-prev" type="button" aria-label="السابق">${ico("next")}</button><span class="car-n" aria-hidden="true"></span><button class="ib car-next" type="button" aria-label="التالي">${ico("arrow")}</button></div>`;
+/* ظهور العناصر تدريجيًا عند التمرير */
+const rvIO = "IntersectionObserver" in window && !reduced ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rvIO.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" }) : null;
+if (rvIO) document.documentElement.classList.add("js-rv");
+const reveal = () => $$(".rv:not(.in)").forEach(el => rvIO ? rvIO.observe(el) : el.classList.add("in"));
 
 /* ---------- home ---------- */
 function viewHome() {
-  const p = S.person || {};
-  const stats = [[ALL.length, "تسجيلًا"], [hours(ALL), "ساعة"], [SHUROH.length, "كتب مشروحة"], [PROGS.length, "برنامجًا"], [LECTURES.length, "محاضرة"]];
-  const quick = (S.quick || []).map(id => SERIES[id]).filter(Boolean);
+  const p = S.person || {}, a = S.about || {}, cv = S.cv || [];
+  const vids = ALL.filter(x => x.media?.type === "youtube" && !x.short);
+  const marq = SHUROH.slice(0, 14).map(s => `<a href="#/program/${esc(s.id)}">${esc(s.title.replace(/^شرح\s+/, ""))}</a><i aria-hidden="true">✦</i>`).join("");
+  const tabs = [["shuroh", "شروح الكتب", SHUROH], ["progs", "البرامج والدورات", PROGS]].filter(t => t[2].length);
+  const intro = (a.paragraphs || [])[0] || p.lede || "";
   const ups = (S.upcoming || []).map(u => {
     const d = parseDate(u.date), e = parseDate(u.end), days = d ? Math.ceil((d - Date.now()) / 864e5) : null;
     return `<a class="ucard" href="${esc(u.href || "#/")}"><span class="u-date">${d ? `<b>${fGd.format(d)}</b><span>${fGm.format(d)}</span>` : ""}</span>
@@ -177,40 +224,82 @@ function viewHome() {
       ${u.place ? `<span class="u-m">${ico("pin")}${esc(u.place)}</span>` : ""}${d ? `<span class="u-m">${ico("cal")}${fG.format(d)}${e ? " – " + fG.format(e) : ""}</span>` : ""}
       ${days != null && days >= 0 ? `<span class="u-c">بعد ${arN(days)} يومًا</span>` : ""}</span></a>`;
   }).join("");
-  const topBooks = SHUROH.slice(0, 6);
-  const cv = S.cv || [];
+  const books = [...BOOKS].sort((x, y) => !!y.file - !!x.file).slice(0, 16);
+  const stats = [[ALL.length, "تسجيلًا"], [hours(ALL), "ساعة"], [PROGRAMS.length, "سلسلة وبرنامجًا"], [LECTURES.length + KHUTAB.length, "محاضرة وخطبة"]];
   V(`
-  <section class="hero"><div class="wrap">
-    ${p.pre ? `<p class="m-pre">${esc(p.pre)}</p>` : ""}
-    <h1 class="m-name">${esc(p.name || "")}</h1>
-    ${p.cred ? `<p class="m-cred">${esc(p.cred)}</p>` : ""}
-    ${p.role ? `<p class="m-role">${esc(p.role)}</p>` : ""}
-    ${p.lede ? `<p class="m-lede">${esc(p.lede)}</p>` : ""}
-    <form class="m-search" id="home-search" role="search">
-      <label class="field"><span class="sr">ابحث في المكتبة</span>${ico("search")}<input id="home-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث عن درس أو كتاب أو خطبة…"></label>
-      <button type="submit">ابحث</button>
-    </form>
-    <ul class="m-stats">${stats.map(([n, l]) => `<li><b>${arN(n)}</b><span>${l}</span></li>`).join("")}</ul>
-  </div></section>
-  <div class="sheet"><div class="wrap">
-    ${S.notice ? `<a class="m-alert" href="${esc(S.notice.href || "#/")}">${ico("bell")}<span>${esc(S.notice.text)}</span>${ico("arrow", "i end")}</a>` : ""}
-    <div class="split">
-      <section class="sec"><div class="sec-h"><h2>أحدث التسجيلات</h2><a class="more" href="#/archive">الأرشيف كاملًا${ico("arrow")}</a></div>
-        <ol class="rows">${ALL.slice(0, 7).map(it => row(it)).join("")}</ol></section>
-      <div>
-        ${ups ? `<section class="sec"><div class="sec-h"><h2>قادم</h2></div><div class="ups">${ups}</div></section>` : ""}
-        ${COURSES.length ? `<section class="sec"><div class="sec-h"><h2>أحدث الدورات</h2><a class="more" href="#/courses">الكل${ico("arrow")}</a></div>
-          <div class="dgrid">${COURSES.slice(0, 3).map(ccard).join("")}</div></section>` : ""}
-        <section class="sec"><div class="sec-h"><h2>البرامج</h2><a class="more" href="#/programs">الكل${ico("arrow")}</a></div>
-          <div class="pgrid small">${PROGS.slice(0, 4).map(pcard).join("")}</div></section>
-      </div>
+  <section class="hm-hero on-night">
+    <div class="hero-c wrap">
+      ${p.pre ? `<p class="h-pre">${esc(p.pre)}</p>` : ""}
+      <h1 class="h-name">${esc(p.name || "")}</h1>
+      ${p.cred ? `<p class="h-cred">${esc(p.cred)}</p>` : ""}
+      <a class="glass" href="#/about"><span class="dl" aria-hidden="true"></span>نبذة عن الشيخ</a>
     </div>
-    <section class="sec"><div class="sec-h"><h2>شروح الكتب</h2><p>دروس مرئية في شرح كتب أهل العلم</p><a class="more" href="#/programs">الكل${ico("arrow")}</a></div>
-      <div class="bgrid">${topBooks.map(bcard).join("")}</div>
-      ${quick.length ? `<nav class="m-quick" style="margin-top:18px" aria-label="روابط سريعة">${quick.map(b => `<a href="#/${b.type}/${esc(b.id)}">${esc(b.title)}</a>`).join("")}</nav>` : ""}</section>
-  </div></div>
+    ${marq ? `<div class="h-band"><div class="marq"><div class="marq-in">${marq}</div><div class="marq-in" aria-hidden="true" inert>${marq}</div></div></div>` : ""}
+  </section>
+
+  <section class="hm-about">
+    <span class="wm" aria-hidden="true">السنة النبوية</span>
+    <div class="wrap ab-c rv">
+      <h2 class="h-xl">عن الشيخ:</h2>
+      ${intro ? `<p class="ab-t">${esc(intro)}</p>` : ""}
+      ${p.role ? `<p class="ab-r">${esc(p.role)}</p>` : ""}
+      <div class="ab-act"><a class="glass" href="#/about"><span class="dl" aria-hidden="true"></span>السيرة الذاتية</a>${BOOKS.length ? `<a class="glass" href="#/books">${ico("library")}مؤلفاته وتحقيقاته</a>` : ""}</div>
+    </div>
+  </section>
+
+  ${tabs.length ? `<section class="hm-progs on-night">
+    <div class="wrap">
+      <div class="sh rv"><p class="eyebrow">المكتبة المرئية</p><h2 class="h-xl">البرامج العلمية</h2>
+        <p class="lead">شروح الشيخ لكتب أهل العلم مجلسًا مجلسًا، وبرامجه ودوراته المرئية، مرتبةً في سلاسل يسهل متابعتها.</p>
+        <div class="sh-row"><div class="tabs" id="ptabs">${tabs.map(([k, t, l], i) => `<button class="pill" type="button" data-tab="${k}" aria-pressed="${i === 0}">${t} <span class="n">${arN(l.length)}</span></button>`).join("")}</div>
+          <a class="btn ghost" href="#/programs">${ico("grid")}كل البرامج</a></div></div>
+      <div class="car rv" data-car><div class="car-track" id="ptrack">${tabs[0][2].map(pcard).join("")}</div>${carCtl()}</div>
+    </div>
+  </section>` : ""}
+
+  <section class="hm-visual on-night">
+    <div class="mosaic" aria-hidden="true">${vids.slice(0, 20).map(v => `<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.media.id)}/mqdefault.jpg" alt="" loading="lazy">`).join("")}</div>
+    <div class="wrap vis-c rv">
+      <p class="eyebrow">دروس ومحاضرات وخطب</p>
+      <h2 class="h-xl">النتاج المرئي</h2>
+      <p class="lead">${esc(p.lede || "")} تُضاف المقاطع الجديدة من قناة الشيخ تلقائيًا.</p>
+      <form class="gsearch" id="home-search" role="search"><label><span class="sr">ابحث في المكتبة</span>${ico("search")}<input id="home-q" type="search" autocomplete="off" enterkeyhint="search" placeholder="ابحث في نتاج الشيخ…"></label><button type="submit">ابحث</button></form>
+      <ul class="bigstats">${stats.map(([n, l]) => `<li><b>${arN(n)}</b><span>${l}</span></li>`).join("")}</ul>
+      <a class="glass" href="#/archive"><span class="dl" aria-hidden="true"></span>كل النتاج المرئي</a>
+    </div>
+  </section>
+
+  <section class="hm-latest">
+    <div class="wrap">
+      ${S.notice ? `<a class="m-alert rv" href="${esc(S.notice.href || "#/")}">${ico("bell")}<span>${esc(S.notice.text)}</span>${ico("arrow", "i end")}</a>` : ""}
+      ${ups ? `<div class="sh rv"><h2 class="h-lg">قادم</h2></div><div class="ups rv">${ups}</div>` : ""}
+      <div class="sh rv"><p class="eyebrow">جديد المكتبة</p><div class="sh-row"><h2 class="h-lg">أحدث التسجيلات</h2><a class="btn ghost" href="#/archive">الأرشيف كاملًا${ico("arrow")}</a></div></div>
+      <div class="vgrid rv">${vids.slice(0, 8).map(vcard).join("")}</div>
+    </div>
+  </section>
+
+  ${books.length ? `<section class="hm-books">
+    <div class="wrap">
+      <div class="sh rv"><p class="eyebrow">مؤلفات الشيخ</p><div class="sh-row"><h2 class="h-xl">الكتب</h2><a class="btn ghost" href="#/books">${ico("grid")}كل الكتب (${arN(BOOKS.length)})</a></div>
+        <p class="lead">مؤلفات الشيخ وبحوثه المحكّمة وتحقيقاته، وما قدّم له وراجعه من كتب، ومنها ما يُقرأ في الموقع نفسه.</p></div>
+      <div class="car rv" data-car><div class="car-track books">${books.map(wcard).join("")}</div>${carCtl()}</div>
+    </div>
+  </section>` : ""}
+
+  ${POSTS.length ? `<section class="hm-posts">
+    <div class="wrap">
+      <div class="sh rv"><p class="eyebrow">بقلم الشيخ</p><div class="sh-row"><h2 class="h-xl">المقالات</h2><a class="btn ghost" href="#/blog">${ico("pen")}كل المقالات (${arN(POSTS.length)})</a></div></div>
+      <div class="posts rv">${POSTS.slice(0, 3).map(x => postCard(x)).join("")}</div>
+    </div>
+  </section>` : ""}
   ${cv.length ? cvSection(cv) : ""}`);
   $("#home-search").addEventListener("submit", e => { e.preventDefault(); location.hash = "#/search?q=" + encodeURIComponent($("#home-q").value.trim()); });
+  carousels();
+  $("#ptabs")?.addEventListener("click", e => {
+    const b = e.target.closest("[data-tab]"); if (!b) return;
+    $$("#ptabs .pill").forEach(x => x.setAttribute("aria-pressed", x === b));
+    const tr = $("#ptrack"); tr.innerHTML = tabs.find(t => t[0] === b.dataset.tab)[2].map(pcard).join(""); tr.scrollLeft = 0; tr.closest("[data-car]")._upd?.();
+  });
   if (cv.length) bootCV();
 }
 
@@ -247,7 +336,7 @@ function bootCV() {
     if (!ents.some(e => e.isIntersecting)) return;
     io.disconnect();
     try {
-      const mod = await import("./cv3d.js?v=10");
+      const mod = await import("./cv3d.js?v=15");
       if (destroyed) return;
       handle = await mod.mountCV(root, cv, { reduced });
       if (destroyed) handle?.destroy(); else if (!handle) cvFallback(root, cv);
@@ -260,20 +349,23 @@ function bootCV() {
 /* ---------- books: the sheikh's own works ---------- */
 function viewBooks() {
   const types = WTYPES.filter(t => BOOKS.some(b => b.type === t));
-  const st = { t: "all" };
-  V(`${pageHead("الكتب", `مؤلفات الشيخ وبحوثه المحكّمة وتحقيقاته، وما قدّم له وراجعه من كتب (${arN(BOOKS.length)}). أما شروحه المرئية للكتب ففي <a href="#/programs">البرامج</a>.`)}
+  const st = { t: "all" }, nRead = BOOKS.filter(b => b.file).length;
+  V(`${pageHead("الكتب", `مؤلفات الشيخ وبحوثه المحكّمة وتحقيقاته، وما قدّم له وراجعه من كتب. أما شروحه المرئية للكتب ففي <a href="#/programs">البرامج</a>.`, [], `<div class="ph-meta"><span>${ico("library")}${arN(BOOKS.length)} كتابًا</span>${nRead ? `<span>${ico("file")}${arN(nRead)} تُقرأ في الموقع</span>` : ""}</div>`)}
   <div class="wrap page">
-    ${types.length > 1 ? `<div class="pills" id="wt" style="margin-bottom:22px"><button class="pill" type="button" data-t="all" aria-pressed="true">الكل <span class="n">${arN(BOOKS.length)}</span></button>${types.map(t => `<button class="pill" type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)} <span class="n">${arN(BOOKS.filter(b => b.type === t).length)}</span></button>`).join("")}</div>` : ""}
-    <ol class="works-l" id="lst"></ol>
+    <div class="toolbar"><label class="tfield">${ico("search")}<span class="sr">ابحث في الكتب</span><input id="wq" type="search" placeholder="ابحث عن كتاب بالاسم…" autocomplete="off"></label>
+    ${types.length > 1 ? `<div class="pills" id="wt"><button class="pill" type="button" data-t="all" aria-pressed="true">الكل <span class="n">${arN(BOOKS.length)}</span></button>${types.map(t => `<button class="pill" type="button" data-t="${esc(t)}" aria-pressed="false">${esc(t)} <span class="n">${arN(BOOKS.filter(b => b.type === t).length)}</span></button>`).join("")}${nRead ? `<button class="pill" type="button" data-t="read" aria-pressed="false">${ico("file")}تُقرأ في الموقع <span class="n">${arN(nRead)}</span></button>` : ""}</div>` : ""}</div>
+    <p class="count" id="wcnt"></p>
+    <div class="wgrid" id="lst"></div>
   </div>`);
   const draw = () => {
+    const ws = qWords($("#wq").value.trim());
     $$("#wt .pill").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === st.t));
-    $("#lst").innerHTML = BOOKS.filter(b => st.t === "all" || b.type === st.t).map(b => `<li class="work">
-      <span class="wk-ic">${ico("book")}</span>
-      <div class="wk-b"><span class="wk-t">${esc(b.title)}</span><span class="wk-m"><span class="wk-type">${esc(b.type)}</span>${b.note ? `<span>${esc(b.note)}</span>` : ""}</span></div>
-      ${b.file ? `<a class="btn" href="#/read/${esc(b.id)}">${ico("file")}<span>اقرأه</span></a>` : ""}</li>`).join("");
+    const l = BOOKS.filter(b => (st.t === "all" || (st.t === "read" ? b.file : b.type === st.t)) && (!ws.length || matches(b.title + " " + (b.note || ""), ws)));
+    $("#wcnt").textContent = `${arN(l.length)} كتابًا`;
+    $("#lst").innerHTML = l.length ? l.map(wcard).join("") : `<div class="empty">لا نتائج</div>`;
   };
   $("#wt")?.addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { st.t = b.dataset.t; draw(); } });
+  $("#wq").addEventListener("input", draw);
   draw();
 }
 
@@ -281,10 +373,10 @@ function viewBooks() {
 function viewRead(id) {
   const b = BOOKS.find(x => x.id === id);
   if (!b || !b.file) return viewNotFound();
-  V(`${pageHead(b.title, `<span style="color:var(--acc)">${esc(b.type)}</span>${b.note ? " · " + esc(b.note) : ""}`, [["#/books", "الكتب"]])}
+  V(`${pageHead(b.title, `<span class="tag">${esc(b.type)}</span>${b.note ? " " + esc(b.note) : ""}`, [["#/books", "الكتب"]])}
   <div class="wrap page">
+    <div class="read-bar"><a class="btn-acc" href="${esc(b.file)}" download>${ico("file")}<span>تنزيل الكتاب</span></a><a class="btn" href="#/books">${ico("library")}<span>كل الكتب</span></a></div>
     <div class="reader"><iframe src="${esc(b.file)}#view=FitH" title="${esc(b.title)}"></iframe></div>
-    <p style="margin-top:12px"><a class="btn" href="${esc(b.file)}" download>${ico("file")}<span>تنزيل الكتاب</span></a></p>
   </div>`);
 }
 
@@ -292,44 +384,49 @@ function viewRead(id) {
 function viewSeries(id) {
   const s = SERIES[id];
   if (!s) return viewNotFound();
-  const isBook = !!s.sharh, c = CAT[s.cat];
+  const isBook = !!s.sharh;
   const st = { asc: isBook };
-  const crumbs = [["#/programs", "البرامج"], ...(isBook ? [["#/programs", "شروح الكتب"]] : [])];
-  const extra = `
-    <div class="bstats">${s.author ? `<span>${ico("pen")}${isBook ? "الكتاب للمؤلف: " : ""}${esc(s.author)}</span>` : ""}${s.book ? `<span>${ico("book")}${esc(s.book)}</span>` : ""}${s.place ? `<span>${ico("pin")}${esc(s.place)}</span>` : ""}
-      <span>${ico("layers")}${nUnits(s)}</span><span>${ico("clock")}${arN(hours(s.lessons))} ساعة</span>
-      ${s._first ? `<span>${ico("cal")}${fG.format(s._first)} – ${fG.format(s._last)}</span>` : ""}</div>
-    ${s.desc ? `<p style="margin-top:10px">${esc(s.desc)}</p>` : ""}
-    <div class="prog"><span id="pg-t"></span><span class="bar"><i id="pg-b"></i></span></div>`;
-  V(`<header class="page-h"><div class="wrap bhead"><div>
-      <nav class="crumb" aria-label="مسار"><a href="#/">الرئيسية</a>${crumbs.map(([h, t]) => `<span>/</span><a href="${h}">${esc(t)}</a>`).join("")}</nav>
-      <h1>${esc(s.title)}</h1>${extra}</div>${cover(s)}</div></header>
+  const crumbs = [["#/programs", "البرامج"]];
+  const th = sThumb(s, "hqdefault"), h = hours(s.lessons), n = s.lessons.length;
+  const first = [...s.lessons].sort((a, b) => (a._d || 0) - (b._d || 0))[0];
+  V(`<header class="s-hero on-night">${th ? `<img class="s-bg" src="${th}" alt="">` : ""}
+    <div class="wrap s-in"><div class="s-txt">
+      ${crumbNav(crumbs)}
+      <p class="eyebrow">${isBook ? "شرح كتاب" : "برنامج علمي"}</p>
+      <h1>${esc(s.title)}</h1>
+      <div class="bstats">${s.author ? `<span>${ico("pen")}${isBook ? "الكتاب للمؤلف: " : ""}${esc(s.author)}</span>` : ""}${s.book ? `<span>${ico("book")}${esc(s.book)}</span>` : ""}${s.place ? `<span>${ico("pin")}${esc(s.place)}</span>` : ""}${s._first ? `<span>${ico("cal")}${fG.format(s._first)} – ${fG.format(s._last)}</span>` : ""}</div>
+      ${s.desc ? `<p class="s-desc">${esc(s.desc)}</p>` : ""}
+      ${first ? `<div class="s-act"><a class="btn-acc" href="#/lesson/${esc(first.id)}">${ico("play")}ابدأ من ${isBook ? "المجلس الأول" : "الحلقة الأولى"}</a></div>` : ""}
+      <ul class="bigstats"><li><b>${arN(n)}</b><span>${unitWord(s)}</span></li>${h ? `<li><b>${arN(h)}</b><span>ساعة</span></li>` : ""}${s._first ? `<li><b>${yearSpan(s)}</b><span>تاريخ الإلقاء</span></li>` : ""}</ul>
+      <div class="prog"><span id="pg-t"></span><span class="bar"><i id="pg-b"></i></span></div>
+    </div>${th ? `<span class="s-pic" aria-hidden="true"><img src="${th}" alt=""></span>` : ""}</div></header>
   <div class="wrap page">
+    <div class="sh"><div class="sh-row"><h2 class="h-lg">${isBook ? "مجالس الشرح" : "حلقات البرنامج"}</h2><span class="count" style="margin:0">${nUnits(s)}</span></div></div>
     <div class="toolbar"><div class="seg" id="ord"><button type="button" data-a="1">الأقدم أولًا</button><button type="button" data-a="0">الأحدث أولًا</button></div>
-      <div class="pills" id="yrs"></div><span class="count" style="margin:0 auto 0 0">${nUnits(s)}</span></div>
+      <div class="pills" id="yrs"></div></div>
     <div id="lst"></div>
   </div>`);
-  const prog = () => { const h = s.lessons.filter(l => store.heard[l.id]).length; $("#pg-t").textContent = `سمعت ${arN(h)} من ${arN(s.lessons.length)}`; $("#pg-b").style.width = (h / s.lessons.length * 100) + "%"; };
+  const prog = () => { const hd = s.lessons.filter(l => store.heard[l.id]).length; $("#pg-t").textContent = `سمعت ${arN(hd)} من ${arN(n)}`; $("#pg-b").style.width = (hd / n * 100) + "%"; };
   const draw = () => {
     $$("#ord button").forEach(b => b.setAttribute("aria-pressed", (b.dataset.a === "1") === st.asc));
     const list = [...s.lessons].sort((a, b) => st.asc ? (a._d || 0) - (b._d || 0) : (b._d || 0) - (a._d || 0));
     const g = groupByYear(list, !st.asc);
     $("#yrs").innerHTML = g.length > 1 ? g.map(([y]) => `<a class="pill" href="#y-${y}" data-y="${y}">${arD(y)}</a>`).join("") : "";
-    $("#lst").innerHTML = yearGroups(list, { chip: false, plain: true }, !st.asc);
+    $("#lst").innerHTML = yearGroups(list, { chip: false, plain: true, thumb: true }, !st.asc);
     prog();
   };
   $("#ord").addEventListener("click", e => { const b = e.target.closest("[data-a]"); if (b) { st.asc = b.dataset.a === "1"; draw(); } });
   $("#yrs").addEventListener("click", e => { const a = e.target.closest("[data-y]"); if (a) { e.preventDefault(); $("#y-" + a.dataset.y)?.scrollIntoView({ behavior: "smooth" }); } });
-  const h = () => prog(); document.addEventListener("heard", h); onCleanup(() => document.removeEventListener("heard", h));
+  const hh = () => prog(); document.addEventListener("heard", hh); onCleanup(() => document.removeEventListener("heard", hh));
   draw();
 }
 
 /* ---------- programs ---------- */
 function viewPrograms() {
-  V(`${pageHead("البرامج والسلاسل", "شروح الشيخ للكتب، ودوراته، وبرامجه وسلاسله المرئية.")}
+  V(`${pageHead("البرامج العلمية", "شروح الشيخ للكتب، ودوراته، وبرامجه وسلاسله المرئية.", [], `<div class="ph-meta"><span>${ico("book")}${arN(SHUROH.length)} كتب مشروحة</span><span>${ico("clip")}${arN(PROGS.length)} برنامجًا ودورة</span><span>${ico("clock")}${arN(hours(PROGRAMS.flatMap(s => s.lessons)))} ساعة</span></div>`)}
   <div class="wrap page">
-    ${SHUROH.length ? `<section class="sec"><div class="sec-h"><h2>شروح الكتب</h2><p>${arN(SHUROH.length)} كتب، مرتبة حسب عدد المجالس</p></div><div class="bgrid">${SHUROH.map(bcard).join("")}</div></section>` : ""}
-    <section class="sec"><div class="sec-h"><h2>البرامج والدورات</h2><p>${arN(PROGS.length)} برنامجًا ودورة، مرتبة بأحدث حلقة</p></div><div class="pgrid">${PROGS.map(pcard).join("")}</div></section>
+    ${SHUROH.length ? `<section class="sec"><div class="sh"><p class="eyebrow">مجلسًا مجلسًا</p><div class="sh-row"><h2 class="h-lg">شروح الكتب</h2><span class="count" style="margin:0">${arN(SHUROH.length)} كتب، مرتبة حسب عدد المجالس</span></div></div><div class="pgrid">${SHUROH.map(pcard).join("")}</div></section>` : ""}
+    <section class="sec"><div class="sh"><p class="eyebrow">سلاسل مرئية</p><div class="sh-row"><h2 class="h-lg">البرامج والدورات</h2><span class="count" style="margin:0">${arN(PROGS.length)} برنامجًا ودورة، مرتبة بأحدث حلقة</span></div></div><div class="pgrid">${PROGS.map(pcard).join("")}</div></section>
   </div>`);
 }
 
@@ -432,8 +529,10 @@ function viewBlog(cat) {
   if (cat && !c) return viewNotFound();
   const list = c ? POSTS.filter(p => p.cat === cat) : POSTS;
   const cats = PCATS.length > 1 ? `<div class="pills" style="margin-bottom:22px"><a class="pill" href="#/blog" aria-pressed="${!c}">كل المقالات <span class="n">${arN(POSTS.length)}</span></a>${PCATS.map(x => `<a class="pill" href="#/blog/${esc(x.id)}" aria-pressed="${x.id === cat}">${esc(x.title)} <span class="n">${arN(x.n)}</span></a>`).join("")}</div>` : "";
+  const f = !c && POSTS[0];
+  const feat = f ? `<a class="post feat" href="#/post/${esc(f.id)}"><span class="eyebrow">${ico("pen")}أحدث مقال${f.cat && PCAT[f.cat] ? " · " + esc(PCAT[f.cat].title) : ""}</span><h2>${esc(f.title)}</h2><p>${esc(excerpt(f))}</p><span class="more">اقرأ المقال${ico("arrow")}</span></a>` : "";
   V(`${pageHead(c ? c.title : "المقالات", c ? (c.desc ? esc(c.desc) + " · " : "") + `${arN(list.length)} مقالًا.` : `${arN(POSTS.length)} مقالًا وفائدة بقلم الشيخ، مصنفة حسب الموضوع.`, c ? [["#/blog", "المقالات"]] : [])}
-  <div class="wrap page">${cats}${!list.length ? `<div class="empty">لا مقالات بعد</div>`
+  <div class="wrap page">${cats}${feat}${!list.length ? `<div class="empty">لا مقالات بعد</div>`
     : c || PCATS.length < 2 ? `<div class="posts">${list.map(p => postCard(p)).join("")}</div>`
     : PCATS.map(x => { const l = POSTS.filter(p => p.cat === x.id); return `<section class="sec"><div class="sec-h"><h2>${esc(x.title)}</h2>${l.length > 6 ? `<a href="#/blog/${esc(x.id)}">كل المقالات (${arN(l.length)})</a>` : ""}</div><div class="posts">${l.slice(0, 6).map(p => postCard(p, false)).join("")}</div></section>`; }).join("")}</div>`);
 }
@@ -514,14 +613,38 @@ const NAV = [
   ["#/more", "المزيد", "more"]
 ];
 const NAV_OF = { read: "books", topics: "more", topic: "more", book: "books", course: "courses", program: "programs", post: "blog", archive: "more", search: "" };
+/* شريط التنقل السفلي في الجوال */
+const TABS = [["#/", "الرئيسية", "home", "home"], ["#/programs", "البرامج", "programs", "playc"], ...(BOOKS.length ? [["#/books", "الكتب", "books", "library"]] : []), ["#/search", "البحث", "search", "search"], ["#/more", "المزيد", "more", "grid"]];
+const socialIco = a => /twitter\.com|x\.com/.test(a.href) ? "xlogo" : /facebook\.com/.test(a.href) ? "fb" : a.icon || "link";
+function setThemeIcon() {
+  const b = $("#theme-btn"), dark = document.documentElement.dataset.theme === "dark";
+  b.innerHTML = ico(dark ? "sun" : "moon");
+  b.setAttribute("aria-label", dark ? "الوضع الفاتح" : "الوضع الداكن"); b.title = b.getAttribute("aria-label");
+}
 function chrome() {
-  const LOGO = `<span class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2E5E4E"/><rect x="13" y="17" width="10" height="31" rx="2" fill="#F2ECE1"/><rect x="26" y="12" width="11" height="36" rx="2" fill="#F2ECE1"/><rect x="40" y="20" width="10" height="28" rx="2" fill="#F2ECE1" opacity=".82"/><path d="M13 24h10M26 19h11M26 42h11M40 27h10" stroke="#2E5E4E" stroke-width="2"/><rect x="10" y="49" width="44" height="4" rx="2" fill="#F2ECE1"/></svg></span>`;
-  $("#brand").innerHTML = `${LOGO}<span>${esc(S.short || S.brand || "")}</span>`;
+  const BRAND = `<span class="bm"><b>عاصم</b><b>القريوتي</b></span>`;
+  $("#brand").innerHTML = BRAND; $("#brand").setAttribute("aria-label", S.brand || "");
   $("#tnav").innerHTML = NAV.map(([h, t, k]) => `<a href="${h}" data-k="${k}">${t}</a>`).join("");
+  $("#tabbar").innerHTML = TABS.map(([h, t, k, i]) => `<a href="${h}" data-k="${k}">${ico(i)}<span>${t}</span></a>`).join("");
   $$("[data-ico]").forEach(el => el.innerHTML = ico(el.dataset.ico));
-  $("#foot").innerHTML = `<div class="wrap foot-in"><a class="brand" href="#/">${LOGO}<span>${esc(S.brand || "")}</span></a><span>${esc(S.footer || "")}${Y.updated ? ` · آخر تحديث من يوتيوب: ${esc(Y.updated)}` : ""}</span><span>© ${arD(new Date().getFullYear())}</span></div>`;
-  const top = $("#top"), mb = $("#menu-btn");
-  mb.addEventListener("click", () => { const o = top.classList.toggle("nav-open"); mb.setAttribute("aria-expanded", o); });
+  setThemeIcon();
+  $("#theme-btn").addEventListener("click", () => {
+    const r = document.documentElement; r.dataset.theme = r.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("qaryuti:theme", r.dataset.theme); } catch {}
+    setThemeIcon(); document.dispatchEvent(new Event("themechange"));
+  });
+  const cols = [
+    ["المكتبة", [["#/programs", "البرامج والشروح"], ["#/lectures", "المحاضرات"], ["#/khutab", "الخطب"], ["#/clips", "المقاطع"], ["#/archive", "الأرشيف"]]],
+    ["المؤلفات والمقالات", [...(BOOKS.length ? [["#/books", "الكتب"]] : []), ...(POSTS.length ? [["#/blog", "المقالات"]] : []), ["#/topics", "المواضيع"], ["#/search", "البحث في المكتبة"]]],
+    ["عن الشيخ", [...((S.cv || []).length ? [["#/about", "السيرة الذاتية"]] : []), ["#/more", "حسابات الشيخ"]]]
+  ];
+  $("#foot").innerHTML = `<div class="wrap foot-top">
+      <div class="f-brand"><a class="brand big" href="#/">${BRAND}</a><p>${esc(S.brand || "")}: ${esc(S.person?.lede || "")}</p>
+        ${(S.accounts || []).length ? `<div class="socials">${S.accounts.map(a => `<a class="ib" href="${esc(a.href)}" target="_blank" rel="noopener" aria-label="${esc(a.label)}" title="${esc(a.label)}">${ico(socialIco(a))}</a>`).join("")}</div>` : ""}</div>
+      <nav class="f-cols" aria-label="روابط الموقع">${cols.map(([t, l]) => `<div><h4>${t}</h4>${l.map(([h, x]) => `<a href="${h}">${x}</a>`).join("")}</div>`).join("")}</nav>
+    </div>
+    <div class="f-giant" aria-hidden="true">القريوتي</div>
+    <div class="wrap f-bottom"><span>© ${arD(new Date().getFullYear())} ${esc(S.brand || "")}</span><span>${esc(S.footer || "")}${Y.updated ? ` · آخر تحديث من يوتيوب: ${esc(Y.updated)}` : ""}</span></div>`;
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-heard]"); if (!b) return;
     const id = b.dataset.heard, on = !store.heard[id];
@@ -534,14 +657,16 @@ function chrome() {
 }
 function route() {
   cleanups.forEach(f => { try { f(); } catch {} }); cleanups = [];
+  rvIO?.disconnect();
   const raw = location.hash.slice(1) || "/";
   const [path, qs] = raw.split("?");
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const key = parts[0] || "home", arg = parts[1] || "";
-  const top = $("#top");
-  top.classList.remove("nav-open");
   const navKey = NAV_OF[key] ?? key;
   $$("#tnav a").forEach(a => a.dataset.k === navKey ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  const tabKey = key === "search" ? "search" : TABS.some(t => t[2] === navKey) ? navKey : "more";
+  $$("#tabbar a").forEach(a => a.dataset.k === tabKey ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  document.body.dataset.view = key;
   window.scrollTo(0, 0);
   let title = "";
   switch (key) {
@@ -568,6 +693,7 @@ function route() {
   }
   document.title = title ? `${title} | ${S.short || S.brand}` : `${S.person?.pre || ""} ${S.person?.name || ""} — ${S.brand}`.trim();
   $("#view").focus({ preventScroll: true });
+  reveal();
 }
 chrome();
 addEventListener("hashchange", route);

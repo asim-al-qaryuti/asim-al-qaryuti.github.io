@@ -56,7 +56,7 @@ void main(){ float d = mod(vA - uActive + 3.14159265, 6.2831853) - 3.14159265; /
 /* ---------- theme colours (from CSS variables) ---------- */
 function themeColors() {
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
-  return { light: true, acc: v("--acc") || "#2E5E4E", bg: v("--paper") || "#F2ECE1", card: v("--sunk") || "#E8E0D2", ink: v("--ink") || "#2B2520", mute: v("--mute") || "#7A6F64" };
+  return { light: document.documentElement.dataset.theme !== "dark", acc: v("--acc") || "#2E5E4E", bg: v("--paper") || "#F2ECE1", card: v("--sunk") || "#E8E0D2", ink: v("--ink") || "#2B2520", mute: v("--mute") || "#7A6F64" };
 }
 
 /* ---------- canvas helpers ---------- */
@@ -79,8 +79,8 @@ function paintCard(c, e, img, T) {
     [[13, 17, 10, 31], [26, 12, 11, 36], [40, 20, 10, 28], [10, 49, 44, 4]].forEach(([x, y, w, h]) => { g.beginPath(); g.roundRect(ox + x * k, oy + y * k, w * k, h * k, 2 * k); g.fill(); });
     g.globalAlpha = 1;
     g.direction = "rtl"; g.textAlign = "center"; g.textBaseline = "middle";
-    let fs = 70; g.font = `700 ${fs}px "Lateef"`;
-    while (g.measureText(e.title || "").width > cw * .82 && fs > 30) { fs -= 3; g.font = `700 ${fs}px "Lateef"`; }
+    let fs = 70; g.font = `700 ${fs}px "Noto Naskh Arabic"`;
+    while (g.measureText(e.title || "").width > cw * .82 && fs > 30) { fs -= 3; g.font = `700 ${fs}px "Noto Naskh Arabic"`; }
     g.fillStyle = T.ink; g.fillText(e.title || "", cx, ch * .78);
   }
   g.restore();
@@ -102,7 +102,7 @@ export async function mountCV(root, entries, { reduced = false } = {}) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  try { await Promise.all([document.fonts.load('700 96px "Aref Ruqaa"', "١٤٣٠ هـ"), document.fonts.load('700 60px "Lateef"', "المولد")]); } catch {}
+  try { await Promise.all([document.fonts.load('700 96px "Aref Ruqaa"', "١٤٣٠ هـ"), document.fonts.load('700 60px "Noto Naskh Arabic"', "المولد")]); } catch {}
 
   let T = themeColors();
   const scene = new THREE.Scene();
@@ -124,7 +124,7 @@ export async function mountCV(root, entries, { reduced = false } = {}) {
   const geo = new THREE.PlaneGeometry(W, H, 48, 44);
   const dirUp = new THREE.Vector2(W, H).normalize();
   const ringGeo = new THREE.TorusGeometry(0.13, 0.022, 10, 48), diskGeo = new THREE.CircleGeometry(0.2, 48), dotGeo = new THREE.CircleGeometry(0.065, 32);
-  const backCol = () => T.light ? "#D8D5CC" : "#C9C4B8";
+  const backCol = () => T.light ? "#D8EAF4" : "#123A55";
   const stations = entries.map((e, i) => {
     const psi = -i * STEP, st = new THREE.Group();
     st.position.set(0, R * Math.sin(psi), R * Math.cos(psi)); st.rotation.x = -psi;
@@ -143,7 +143,7 @@ export async function mountCV(root, entries, { reduced = false } = {}) {
     if (e.img) { const im = new Image(); im.onload = () => { img = im; repaint(); }; im.src = e.img; }
     const mat = new THREE.ShaderMaterial({
       vertexShader: VERT, fragmentShader: FRAG, transparent: true, side: THREE.DoubleSide,
-      uniforms: { uMap: { value: tex }, uPeel: { value: 0 }, uR: { value: 0.15 }, uCorner: { value: new THREE.Vector2(-W / 2, -H / 2) }, uDir: { value: dirUp.clone() }, uVel: { value: 0 }, uAlpha: { value: 1 }, uDim: { value: 0 }, uBack: { value: new THREE.Color("#E3D9C7") }, uFade: { value: new THREE.Color(T.bg) } }
+      uniforms: { uMap: { value: tex }, uPeel: { value: 0 }, uR: { value: 0.15 }, uCorner: { value: new THREE.Vector2(-W / 2, -H / 2) }, uDir: { value: dirUp.clone() }, uVel: { value: 0 }, uAlpha: { value: 1 }, uDim: { value: 0 }, uBack: { value: new THREE.Color(backCol()) }, uFade: { value: new THREE.Color(T.bg) } }
     });
     const card = new THREE.Mesh(geo, mat);
     card.position.set(CARD_X, 0.22, 0.02);
