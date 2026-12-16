@@ -109,6 +109,7 @@ const content = {
   site: { name: SITE.brand || null, short_name: SITE.short || null, base_url: BASE, footer: SITE.footer || null },
   person: { ...(SITE.person || {}), photo: abs(SITE.person?.photo) },
   about: (SITE.about?.paragraphs) || [],
+  sayings: (SITE.sayings || []).map(q => ({ text: q.t, by: q.by || null })),
   cv: (SITE.cv || []).map(c => ({ year: c.year || null, title: c.title, place: c.place || null, text: c.text || "",
                                  image: abs(c.img), links: (c.links || []).map(cvLink) })),
   book_types: WTYPES,
