@@ -56,7 +56,7 @@ void main(){ float d = mod(vA - uActive + 3.14159265, 6.2831853) - 3.14159265; /
 /* ---------- theme colours (from CSS variables) ---------- */
 function themeColors() {
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
-  return { light: false, acc: v("--acc") || "#2E5E4E", bg: v("--paper") || "#F2ECE1", card: v("--sunk") || "#E8E0D2", ink: v("--ink") || "#2B2520", mute: v("--mute") || "#7A6F64" };
+  return { light: false, acc: v("--acc") || "#2E5E4E", bg: v("--paper") || "#F2ECE1", card: v("--sunk") || "#E8E0D2", ink: v("--ink") || "#2B2520", mute: v("--mute") || "#7A6F64", back: v("--hero-c") || "#123A55" };
 }
 
 /* ---------- canvas helpers ---------- */
@@ -124,7 +124,7 @@ export async function mountCV(root, entries, { reduced = false } = {}) {
   const geo = new THREE.PlaneGeometry(W, H, 48, 44);
   const dirUp = new THREE.Vector2(W, H).normalize();
   const ringGeo = new THREE.TorusGeometry(0.13, 0.022, 10, 48), diskGeo = new THREE.CircleGeometry(0.2, 48), dotGeo = new THREE.CircleGeometry(0.065, 32);
-  const backCol = () => T.light ? "#D8EAF4" : "#123A55";
+  const backCol = () => T.back;
   const stations = entries.map((e, i) => {
     const psi = -i * STEP, st = new THREE.Group();
     st.position.set(0, R * Math.sin(psi), R * Math.cos(psi)); st.rotation.x = -psi;
@@ -196,14 +196,16 @@ export async function mountCV(root, entries, { reduced = false } = {}) {
   const panel = root.querySelector(".cv-panel");
   let raw = 0, idle = true, idleT = 0;
   const readScroll = () => {
-    const r = root.getBoundingClientRect(), total = root.offsetHeight - innerHeight;
-    raw = (total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0) * (N - 1);
+    /* اللوحة مثبتة تحت الشريط العلوي، فالمسافة المتاحة للتمرير = ارتفاع القسم − ارتفاع اللوحة */
+    const r = root.getBoundingClientRect(), hh = parseFloat(getComputedStyle(pin).top) || 0;
+    const total = root.offsetHeight - pin.offsetHeight;
+    raw = (total > 0 ? Math.min(1, Math.max(0, (hh - r.top) / total)) : 0) * (N - 1);
     idle = false; clearTimeout(idleT); idleT = setTimeout(() => idle = true, 220);
   };
   addEventListener("scroll", readScroll, { passive: true }); readScroll(); idle = true;
   const goTo = j => {
-    const total = root.offsetHeight - innerHeight;
-    scrollTo({ top: root.getBoundingClientRect().top + scrollY + (N > 1 ? j / (N - 1) : 0) * total, behavior: reduced ? "auto" : "smooth" });
+    const total = root.offsetHeight - pin.offsetHeight, hh = parseFloat(getComputedStyle(pin).top) || 0;
+    scrollTo({ top: root.getBoundingClientRect().top + scrollY - hh + (N > 1 ? j / (N - 1) : 0) * total, behavior: reduced ? "auto" : "smooth" });
   };
   const onRail = e => { const b = e.target.closest("[data-go]"); if (b) goTo(+b.dataset.go); };
   root.addEventListener("click", onRail);

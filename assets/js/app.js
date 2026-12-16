@@ -214,7 +214,7 @@ const reveal = () => $$(".rv:not(.in)").forEach(el => rvIO ? rvIO.observe(el) : 
 function viewHome() {
   const p = S.person || {}, a = S.about || {}, cv = S.cv || [];
   const vids = ALL.filter(x => x.media?.type === "youtube" && !x.short);
-  const marq = SHUROH.slice(0, 14).map(s => `<a href="#/program/${esc(s.id)}">${esc(s.title.replace(/^شرح\s+/, ""))}</a><i aria-hidden="true">✦</i>`).join("");
+  const marq = (S.sayings || []).map(q => `<q class="say">${esc(q.t)}<cite>${esc(q.by || "")}</cite></q><i aria-hidden="true">❁</i>`).join("");
   const tabs = [["shuroh", "شروح الكتب", SHUROH], ["progs", "البرامج والدورات", PROGS]].filter(t => t[2].length);
   const intro = (a.paragraphs || [])[0] || p.lede || "";
   const ups = (S.upcoming || []).map(u => {
@@ -238,7 +238,7 @@ function viewHome() {
         ${p.role ? `<p class="h-role">${ico("cap")}${esc(p.role)}</p>` : ""}
         <div class="h-act"><a class="btn-acc" href="#/about">${ico("user")}نبذة عن الشيخ</a><a class="glass" href="#/programs"><span class="dl" aria-hidden="true"></span>تصفّح البرامج</a></div>
       </div>
-      ${p.photo ? `<figure class="h-pic"><span class="arch"><img src="${esc(p.photo)}" alt="${esc((p.pre ? p.pre + " " : "") + (p.name || ""))}" fetchpriority="high"></span></figure>` : ""}
+      ${p.photo ? `<figure class="h-pic"><img class="cut" src="${esc(p.photo)}" alt="${esc((p.pre ? p.pre + " " : "") + (p.name || ""))}" fetchpriority="high"></figure>` : ""}
     </div>
     ${marq ? `<div class="h-band"><div class="marq"><div class="marq-in">${marq}</div><div class="marq-in" aria-hidden="true" inert>${marq}</div></div></div>` : ""}
   </section>
@@ -264,7 +264,7 @@ function viewHome() {
   </section>` : ""}
 
   <section class="hm-visual on-night">
-    <div class="mosaic" aria-hidden="true">${vids.slice(0, 20).map(v => `<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.media.id)}/mqdefault.jpg" alt="" loading="lazy">`).join("")}</div>
+    <div class="mosaic" aria-hidden="true">${[0, 1, 2, 3].map(c => { const l = vids.slice(c * 6, c * 6 + 6).map(v => `<img src="https://i.ytimg.com/vi/${encodeURIComponent(v.media.id)}/mqdefault.jpg" alt="" loading="lazy">`).join(""); return `<div class="mcol"><div class="mtrack">${l}${l}</div></div>`; }).join("")}</div>
     <div class="wrap vis-c rv">
       <p class="eyebrow">دروس ومحاضرات وخطب</p>
       <h2 class="h-xl">النتاج المرئي</h2>
@@ -343,7 +343,7 @@ function bootCV() {
     if (!ents.some(e => e.isIntersecting)) return;
     io.disconnect();
     try {
-      const mod = await import("./cv3d.js?v=16");
+      const mod = await import("./cv3d.js?v=19");
       if (destroyed) return;
       handle = await mod.mountCV(root, cv, { reduced });
       if (destroyed) handle?.destroy(); else if (!handle) cvFallback(root, cv);
@@ -593,7 +593,7 @@ function viewAbout() {
         ${p.role ? `<p class="h-role">${ico("cap")}${esc(p.role)}</p>` : ""}
         ${facts.length ? `<ul class="ab-facts">${facts.map(([n, l, h]) => `<li><a href="${h}"><b>${arN(n)}</b><span>${l}</span></a></li>`).join("")}</ul>` : ""}
       </div>
-      ${p.photo ? `<figure class="h-pic small"><span class="arch"><img src="${esc(p.photo)}" alt="${esc((p.pre ? p.pre + " " : "") + (p.name || ""))}"></span></figure>` : ""}
+      ${p.photo ? `<figure class="h-pic small"><img class="cut" src="${esc(p.photo)}" alt="${esc((p.pre ? p.pre + " " : "") + (p.name || ""))}"></figure>` : ""}
     </div></header>
   <div class="wrap page"><div class="prose ab-prose">${(a.paragraphs || []).map(t => `<p>${esc(t)}</p>`).join("")}</div></div>
   ${cv.length ? cvSection(cv) : ""}
