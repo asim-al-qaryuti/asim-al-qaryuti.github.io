@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-16 08:34 UTC",
+  "updated": "2026-12-17 13:04 UTC",
   "channel_url": "https://www.youtube.com/channel/UCZCnL_Vdd3Y0QpV5PhXwb4A",
   "categories": [
     {
@@ -1109,7 +1109,8 @@
     "BlJ1aYb7LfY",
     "SMpslEuEjRE",
     "Uva-FZvCPh8",
-    "50A2bnMLVPg"
+    "50A2bnMLVPg",
+    "OmYaK9jd01A"
   ],
   "videos": [
     {
@@ -10016,6 +10017,19 @@
       "youtube_url": "https://www.youtube.com/watch?v=50A2bnMLVPg",
       "thumbnail": "https://i.ytimg.com/vi/50A2bnMLVPg/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/50A2bnMLVPg"
+    },
+    {
+      "id": "OmYaK9jd01A",
+      "title": "كل لحظة في حياتك نعمة من الله",
+      "date": null,
+      "duration": 0,
+      "short": true,
+      "description": null,
+      "channel": null,
+      "topic": "other",
+      "youtube_url": "https://www.youtube.com/watch?v=OmYaK9jd01A",
+      "thumbnail": "https://i.ytimg.com/vi/OmYaK9jd01A/hqdefault.jpg",
+      "url": "https://asim-al-qaryuti.github.io/#/lesson/OmYaK9jd01A"
     }
   ]
 }
