@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-17 13:04 UTC",
+  "updated": "2026-12-19 05:12 UTC",
   "channel_url": "https://www.youtube.com/channel/UCZCnL_Vdd3Y0QpV5PhXwb4A",
   "categories": [
     {
@@ -1110,7 +1110,8 @@
     "SMpslEuEjRE",
     "Uva-FZvCPh8",
     "50A2bnMLVPg",
-    "OmYaK9jd01A"
+    "OmYaK9jd01A",
+    "NMIwD0UYTyA"
   ],
   "videos": [
     {
@@ -10017,6 +10018,19 @@
       "youtube_url": "https://www.youtube.com/watch?v=50A2bnMLVPg",
       "thumbnail": "https://i.ytimg.com/vi/50A2bnMLVPg/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/50A2bnMLVPg"
+    },
+    {
+      "id": "NMIwD0UYTyA",
+      "title": "١٩ ديسمبر، ٢٠٢٦",
+      "date": null,
+      "duration": 0,
+      "short": true,
+      "description": null,
+      "channel": null,
+      "topic": "other",
+      "youtube_url": "https://www.youtube.com/watch?v=NMIwD0UYTyA",
+      "thumbnail": "https://i.ytimg.com/vi/NMIwD0UYTyA/hqdefault.jpg",
+      "url": "https://asim-al-qaryuti.github.io/#/lesson/NMIwD0UYTyA"
     },
     {
       "id": "OmYaK9jd01A",
