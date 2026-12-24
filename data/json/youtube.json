@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24 13:53 UTC",
+  "updated": "2026-12-24 22:55 UTC",
   "channel_url": "https://www.youtube.com/channel/UCZCnL_Vdd3Y0QpV5PhXwb4A",
   "categories": [
     {
@@ -504,6 +504,21 @@
       "url": "https://asim-al-qaryuti.github.io/#/program/hikam-quran"
     },
     {
+      "id": "anwar-sunna",
+      "kind": "program",
+      "title": "أنوار السنة",
+      "author": null,
+      "category": null,
+      "description": null,
+      "items": [
+        "kB24kk3Ev9w",
+        "mXinE-XfdEg",
+        "VLsE_V4_Ubg",
+        "X5gMpFoIz0o"
+      ],
+      "url": "https://asim-al-qaryuti.github.io/#/program/anwar-sunna"
+    },
+    {
       "id": "anwar-quran",
       "kind": "program",
       "title": "أنوار القرآن والسنة",
@@ -993,7 +1008,6 @@
     "hTofN9m_XjU",
     "LGMe-g9Jh4M",
     "nYhv_23aaGI",
-    "X5gMpFoIz0o",
     "JIWdAUmbXs4",
     "p6lO6P9MK68",
     "Rmj8SEhS-EQ",
@@ -1016,9 +1030,6 @@
     "Rqy-HdsZw1I",
     "Ztu9lRNCrwc",
     "VyvRLofHezY",
-    "VLsE_V4_Ubg",
-    "kB24kk3Ev9w",
-    "mXinE-XfdEg",
     "WiMZbbMaf28",
     "Eby9WKBkGFw",
     "VNxHKb66xyE",
@@ -6168,7 +6179,7 @@
       "short": false,
       "description": null,
       "channel": null,
-      "topic": "seasons",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=X5gMpFoIz0o",
       "thumbnail": "https://i.ytimg.com/vi/X5gMpFoIz0o/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/X5gMpFoIz0o"
@@ -6558,7 +6569,7 @@
       "short": false,
       "description": "\"أنوار القرآن والسنّة\" برنامج يهدف إلى إلقاء الضوء والأنوار على هدايات القرآن والسنّة وإرشاداتهما  وبعض ما فيها من الفوائد والدروس.\nالحلقة 2\nأنوار السنة (تفسير القرآن بالسنة)\nعاصم بن عبدالله القريوتي\nحسابات البرنامج:\nتليقرام:",
       "channel": null,
-      "topic": "quran",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=kB24kk3Ev9w",
       "thumbnail": "https://i.ytimg.com/vi/kB24kk3Ev9w/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/kB24kk3Ev9w"
@@ -6571,7 +6582,7 @@
       "short": false,
       "description": "\"أنوار القرآن والسنّة\" برنامج يهدف إلى إلقاء الضوء والأنوار على هدايات القرآن والسنّة وإرشاداتهما  وبعض ما فيها من الفوائد والدروس.\nالحلقة 1\nأنوار السنة (تفسير القرآن بالسنة)\nعاصم بن عبدالله القريوتي\nحسابات البرنامج:\nتليقرام:",
       "channel": null,
-      "topic": "sunnah",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=mXinE-XfdEg",
       "thumbnail": "https://i.ytimg.com/vi/mXinE-XfdEg/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/mXinE-XfdEg"
@@ -6584,7 +6595,7 @@
       "short": false,
       "description": "\"أنوار القرآن والسنّة\" برنامج يهدف إلى إلقاء الضوء والأنوار على هدايات القرآن والسنّة وإرشاداتهما  وبعض ما فيها من الفوائد والدروس.\nالحلقة 3\nأنوار السنة (الاحتساب والنية في الصوم)\nعاصم بن عبدالله القريوتي\nحسابات البرنامج للتواصل:\nتليقرام:",
       "channel": null,
-      "topic": "ramadan",
+      "topic": null,
       "youtube_url": "https://www.youtube.com/watch?v=VLsE_V4_Ubg",
       "thumbnail": "https://i.ytimg.com/vi/VLsE_V4_Ubg/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/VLsE_V4_Ubg"
