@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-24 22:55 UTC",
+  "updated": "2026-12-25 13:47 UTC",
   "channel_url": "https://www.youtube.com/channel/UCZCnL_Vdd3Y0QpV5PhXwb4A",
   "categories": [
     {
@@ -408,12 +408,7 @@
         "L1-P1CLFTi8",
         "Ud8k6GEYiV0",
         "ftAwSNYc0rE",
-        "6gCgArQepmc",
-        "G3ul2GyilNY",
-        "g9fqOKnsYqw",
-        "udw4QCnlGuY",
-        "3jgU7gvmwZw",
-        "a6Vk0ODlPDc"
+        "6gCgArQepmc"
       ],
       "url": "https://asim-al-qaryuti.github.io/#/program/hikma"
     },
@@ -647,21 +642,6 @@
         "6K7DDvaQZTA"
       ],
       "url": "https://asim-al-qaryuti.github.io/#/program/riyad-fawaid"
-    },
-    {
-      "id": "aya-fawaid",
-      "kind": "program",
-      "title": "فوائد من برنامج آية وتدبر",
-      "author": null,
-      "category": null,
-      "description": null,
-      "items": [
-        "qKX76kwCyEo",
-        "FH_qkt5ZODM",
-        "PpJ6SmY5HSM",
-        "2EVaTbVhv2U"
-      ],
-      "url": "https://asim-al-qaryuti.github.io/#/program/aya-fawaid"
     },
     {
       "id": "thulathiyat",
@@ -991,6 +971,11 @@
     "IDG-WCJDgDI",
     "AOVKJE-L70M",
     "JqitDPaN27M",
+    "a6Vk0ODlPDc",
+    "3jgU7gvmwZw",
+    "udw4QCnlGuY",
+    "g9fqOKnsYqw",
+    "G3ul2GyilNY",
     "KG43uU86Ymo",
     "1ez4dU1tfEc",
     "gF-alc8Isok",
@@ -1055,7 +1040,11 @@
     "0NyG6TZB1qs",
     "Caw0tKKTvQg",
     "pYTxJkozKjs",
+    "2EVaTbVhv2U",
+    "PpJ6SmY5HSM",
     "jLi8ZOl36ew",
+    "FH_qkt5ZODM",
+    "qKX76kwCyEo",
     "smw6QpHxDPw",
     "URC7cj-69qw",
     "Z7swaq7fwLY",
@@ -5217,7 +5206,7 @@
       "short": false,
       "description": "برنامج (الحكمة) الموسم الثاني\nأحاديث قصيرة لنبي الهدى ﷺ ذات دلالات عظيمة.\nالحلقة 5: السماحة في البيع والدين\nمع عاصم بن عبدالله القريوتي\nعن جابر بن عبد الله رضي الله عنهما، أن رسول الله ﷺ قال: \"رحم الله رجلا سمحا إذا باع، وإذا اشترى، وإذا اقتضى\" رواه البخاري",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=a6Vk0ODlPDc",
       "thumbnail": "https://i.ytimg.com/vi/a6Vk0ODlPDc/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/a6Vk0ODlPDc"
@@ -5243,7 +5232,7 @@
       "short": false,
       "description": "برنامج (الحكمة) الموسم الثاني\nأحاديث قصيرة لنبي الهدى ﷺ ذات دلالات عظيمة.\nالحلقة 4: دعا عليهم ﷺ بالهلاك\nمع عاصم بن عبدالله القريوتي\nعن عبدالله بن مسعود رضي الله عنه أن النبي ﷺ قال: \"هلك المتنطعون\" قالها ثلاثا. رواه مسلم",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=3jgU7gvmwZw",
       "thumbnail": "https://i.ytimg.com/vi/3jgU7gvmwZw/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/3jgU7gvmwZw"
@@ -5295,7 +5284,7 @@
       "short": false,
       "description": "برنامج (الحكمة) الموسم الثاني\nأحاديث قصيرة لنبي الهدى ﷺ ذات دلالات عظيمة.\nالحلقة 3: واجبنا تجاه أخطاء العلماء\nمع عاصم بن عبدالله القريوتي\nعن عمرو بن العاص رضي الله عنه: أن رسول الله ﷺ قال: \"إذا حكم الحاكم فاجتهد ثم أصاب فله أجران، وإذا حكم فاجتهد ثم أخطأ فله أجر \". متفق عليه",
       "channel": null,
-      "topic": null,
+      "topic": "ulama",
       "youtube_url": "https://www.youtube.com/watch?v=udw4QCnlGuY",
       "thumbnail": "https://i.ytimg.com/vi/udw4QCnlGuY/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/udw4QCnlGuY"
@@ -5308,7 +5297,7 @@
       "short": false,
       "description": "برنامج (الحكمة) الموسم الثاني\nأحاديث قصيرة لنبي الهدى ﷺ ذات دلالات عظيمة.\nمع عاصم بن عبدالله القريوتي",
       "channel": null,
-      "topic": null,
+      "topic": "salah",
       "youtube_url": "https://www.youtube.com/watch?v=g9fqOKnsYqw",
       "thumbnail": "https://i.ytimg.com/vi/g9fqOKnsYqw/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/g9fqOKnsYqw"
@@ -5321,7 +5310,7 @@
       "short": false,
       "description": "(الحكمة) أحاديث قصيرة لنبي الهدى ﷺ ذات دلالات عظيمة.\nالحكمة2 | انشر تؤزر\nمع عاصم بن عبدالله القريوتي",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=G3ul2GyilNY",
       "thumbnail": "https://i.ytimg.com/vi/G3ul2GyilNY/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/G3ul2GyilNY"
@@ -7570,7 +7559,7 @@
       "short": false,
       "description": "فوائد مقتبسة من برنامج اية وتدبر\nرابط الحلقة كاملة:",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=2EVaTbVhv2U",
       "thumbnail": "https://i.ytimg.com/vi/2EVaTbVhv2U/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/2EVaTbVhv2U"
@@ -7596,7 +7585,7 @@
       "short": false,
       "description": "فوائد مقتبسة من برنامج اية وتدبر\nرابط الحلقة كاملة:",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=PpJ6SmY5HSM",
       "thumbnail": "https://i.ytimg.com/vi/PpJ6SmY5HSM/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/PpJ6SmY5HSM"
@@ -7674,7 +7663,7 @@
       "short": false,
       "description": "فوائد مقتبسة من برنامج اية وتدبر\nرابط الحلقة كاملة:",
       "channel": null,
-      "topic": null,
+      "topic": "family",
       "youtube_url": "https://www.youtube.com/watch?v=FH_qkt5ZODM",
       "thumbnail": "https://i.ytimg.com/vi/FH_qkt5ZODM/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/FH_qkt5ZODM"
@@ -7726,7 +7715,7 @@
       "short": false,
       "description": "فوائد مقتبسة من برنامج اية وتدبر\nرابط الحلقة كاملة:",
       "channel": null,
-      "topic": null,
+      "topic": "other",
       "youtube_url": "https://www.youtube.com/watch?v=qKX76kwCyEo",
       "thumbnail": "https://i.ytimg.com/vi/qKX76kwCyEo/hqdefault.jpg",
       "url": "https://asim-al-qaryuti.github.io/#/lesson/qKX76kwCyEo"
